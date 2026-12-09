@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preset Changer for KEMPER</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <img src="icon.png" alt="">
+    <div><h1>Preset Changer for KEMPER</h1><p id="project" data-t="connecting">Connexion à LUNA…</p></div>
+    <label class="locale"><span data-t="language">Language</span><select id="language" aria-label="Language"><option value="en">English</option><option value="fr">Français</option></select></label>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="midi-title">
+      <div class="section-title"><h2 id="midi-title" data-t="midi">Connexion MIDI</h2><p id="port-status" role="status"></p></div>
+      <form id="midi-form" class="controls">
+        <label class="grow"><span data-t="output">Sortie MIDI</span> <select id="port" aria-label="Sortie MIDI"></select></label>
+        <label class="grow"><span data-t="input">Entrée MIDI pour la capture</span> <select id="input-port" aria-label="Entrée MIDI pour la capture"></select></label>
+        <label><span data-t="deviceMode">Mode du PROFILER</span>
+          <select id="device-mode" aria-label="Mode du PROFILER">
+            <option value="performance">Stage / Head / Rack · Performance</option>
+            <option value="browser">Stage / Head / Rack · Browser</option>
+            <option value="player" data-t="playerI">Player · Niveau I ou II</option>
+            <option value="player-iii" data-t="playerIII">Player · Niveau III</option>
+          </select>
+        </label>
+        <label><span data-t="channel">Canal</span> <select id="channel" aria-label="Canal MIDI"></select></label>
+        <label><span data-t="firstBank">Première valeur CC32</span>
+          <select id="first-bank" aria-label="Première valeur CC32"><option value="1">1</option><option value="0">0</option></select>
+        </label>
+        <label><span data-t="debounce">Auto Recall delay (ms)</span><input id="debounce" type="number" min="0" max="1000" value="75" required></label>
+        <button id="refresh" type="button" data-t="refresh">Actualiser</button>
+        <button type="submit" data-t="saveMidi">Save MIDI settings</button>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="tracks-title">
+      <div class="section-title"><h2 id="tracks-title" data-t="trackRecall">Rappel par piste</h2><input id="filter" type="search" data-placeholder="filter" aria-label="Filter tracks"></div>
+      <p data-t="keepMode">Keep the same Browser or Performance mode for capture and recall.</p>
+      <div class="toggles">
+        <label><input id="auto" type="checkbox"> <span data-t="auto">Rappel automatique</span></label>
+        <label><input id="lock" type="checkbox" checked> <span data-t="lock">Verrouiller pendant l’enregistrement</span></label>
+      </div>
+      <form id="assignment-form" class="assignment">
+        <p id="track"></p>
+        <div class="controls">
+          <label><span id="address-label">Performance</span><input id="performance" type="number" min="1" max="125" required aria-describedby="capture-hint"></label>
+          <label id="slot-field"><span data-t="slot">Slot</span> <select id="slot" aria-label="Slot"></select></label>
+          <label class="grow"><span data-t="rigName">Nom du son</span> <input id="label" placeholder="Facultatif" maxlength="100"></label>
+          <button type="submit" class="primary" data-t="associate">Associer à la piste</button>
+        </div>
+      </form>
+      <p id="capture-hint" data-t="captureHint"></p>
+      <div class="controls capture-actions">
+        <button id="capture" type="button" class="primary" data-t="capture">Capturer le preset</button>
+        <button id="cancel-capture" type="button" hidden data-t="cancelCapture">Annuler la capture</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th data-t="track">Piste LUNA</th><th data-t="address">Adresse MIDI</th><th data-t="rigName">Nom du son</th></tr></thead><tbody id="tracks"></tbody></table>
+      </div>
+      <div class="controls track-actions">
+        <button id="remove" type="button" data-t="remove">Retirer l’association</button>
+        <button id="recall" class="primary" type="button" data-t="recall">Rappeler maintenant</button>
+      </div>
+    </section>
+    <p id="last-state"></p>
+    <div class="controls"><button id="diagnostics-open" type="button" data-t="diagnostics">Diagnostics</button></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="diagnostics-dialog">
+    <h2 data-t="diagnostics">Diagnostics</h2>
+    <pre id="diagnostics-data"></pre>
+    <p id="diagnostics-status" role="status"></p>
+    <details><summary data-t="about">About</summary><p data-t="affiliation"></p></details>
+    <div class="controls"><button id="diagnostics-copy" type="button" data-t="copy"></button><button id="diagnostics-close" type="button" data-t="close"></button></div>
+  </dialog>
+  <script src="vendor/luna.global.js"></script>
+  <script src="dist/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "com.kemperrecall.performance",
+  "title": "Preset Changer for KEMPER",
+  "package_name": "Preset Changer for KEMPER",
+  "description": "Capture and recall KEMPER PROFILER Rig addresses by LUNA track. Keep the same Browser or Performance mode for capture and recall.",
+  "version": "1.4.0",
+  "categories": [
+    "Control",
+    "Workflow"
+  ],
+  "sdk_version": "3.1.2",
+  "min_luna_version": "3.1.2",
+  "engines": [
+    "luna"
+  ],
+  "html": "index.html",
+  "icon": "icon.png",
+  "target": "window",
+  "floating": true,
+  "show_with_session": false,
+  "width": 900,
+  "height": 680,
+  "unload_on_close": false,
+  "run_hidden": true,
+  "name": "Preset Changer for KEMPER",
+  "manufacturer": "frednebel"
+}
